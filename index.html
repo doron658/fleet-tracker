@@ -97,7 +97,7 @@ const addD=(d,n)=>{const x=new Date(d);x.setUTCDate(x.getUTCDate()+n);return x.t
 const addMonths=(d,n)=>{const x=new Date(d);x.setUTCMonth(x.getUTCMonth()+n);return x.toISOString().slice(0,10)};
 const num=x=>x===''||x==null?0:Number(x);
 const mNext=(i,last)=>!last?'':i==1?addD(last,28):addMonths(last,3);
-const defInt=t=>t=='car'?1:3;
+function defInt(t){return t=='car'?1:3}
 const lvl=(k,d)=>(k!=null&&k<0)||(d!=null&&d<0)?2:(k!=null&&k<=db.warnKm)||(d!=null&&d<=db.warnDays)?1:0;
 function items(v){const o=[];
  if(v.mNext){const d=daysTo(v.mNext);o.push({key:'m',name:'טיפול חודשי',k:null,d,due:v.mNext,l:lvl(null,d)})}
