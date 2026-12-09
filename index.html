@@ -11,6 +11,8 @@
 <style>
 :root{--bg:#F7F9F8;--card:#fff;--ink:#17262A;--mute:#5F6F72;--line:#DDE3E1;--brand:#14505C;--ok:#2F7D4F;--warn:#B77A00;--bad:#C0392B;--okb:#E3F2E9;--warnb:#FBEFD3;--badb:#FADDD9;color-scheme:light}
 *{box-sizing:border-box}
+html,body{overflow-x:hidden}
+#frm{width:100%;touch-action:pan-y}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Heebo,system-ui,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:var(--brand);color:#fff;position:sticky;top:0;z-index:5}
 header h1{font-size:18px;font-weight:800;margin:0;line-height:1.25}
@@ -61,12 +63,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .pb i.l1{background:var(--warn)}.pb i.l2{background:var(--bad)}
 .row>div:first-child{flex:1}
 .empty{text-align:center;color:var(--mute);padding:40px 10px}
-dialog{overflow:auto;border:0;border-radius:14px;padding:18px;width:min(92vw,420px);max-height:90vh;background:var(--card);color:var(--ink)}
+dialog{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;border:0;border-radius:14px;padding:18px;width:min(92vw,420px);max-height:90vh;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:#0008}
 dialog h3{margin:0 0 6px}
 label,.lb{display:block;font-size:14px;color:var(--mute);margin-top:12px}
 label small{display:block;font-size:12px;margin-top:3px}
-input,select{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input,select{min-width:0;max-width:100%;display:block;width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .seg{display:flex;gap:18px;margin-top:6px}.seg label{display:flex;align-items:center;gap:6px;margin:0;color:var(--ink);font-size:15px}.seg input{width:auto}
 .bar{display:flex;gap:8px;margin-top:18px}.bar button{flex:1}
 .foot{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:20px 0;font-size:14px}
