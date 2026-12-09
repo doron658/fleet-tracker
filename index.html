@@ -9,34 +9,31 @@
 <meta name="theme-color" content="#14505C">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#EEF1F0;--card:#fff;--ink:#17262A;--mute:#5F6F72;--line:#DDE3E1;--brand:#14505C;--ok:#2F7D4F;--warn:#B77A00;--bad:#C0392B;--okb:#E3F2E9;--warnb:#FBEFD3;--badb:#FADDD9;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#0F1516;--card:#182123;--ink:#E8ECEA;--mute:#9AA6A8;--line:#2A3537;--brand:#5FB3C2;--ok:#5CC389;--warn:#E3A73A;--bad:#F0786A;--okb:#173324;--warnb:#3A2E10;--badb:#3F1D19;color-scheme:dark}}
+:root{--bg:#F7F9F8;--card:#fff;--ink:#17262A;--mute:#5F6F72;--line:#DDE3E1;--brand:#14505C;--ok:#2F7D4F;--warn:#B77A00;--bad:#C0392B;--okb:#E3F2E9;--warnb:#FBEFD3;--badb:#FADDD9;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Heebo,system-ui,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:var(--brand);color:#fff;position:sticky;top:0;z-index:5}
 header h1{font-size:18px;font-weight:800;margin:0;line-height:1.25}
 main{padding:12px;max-width:680px;margin:auto}
 button{font:inherit;border:0;border-radius:10px;padding:9px 14px;background:var(--brand);color:#fff;cursor:pointer;font-weight:600}
-@media(prefers-color-scheme:dark){button{color:#0b1a1d}header{color:#0b1a1d}}
 button.g{background:transparent;color:var(--brand);border:1px solid var(--line)}
 button.d{background:transparent;color:var(--bad);border:1px solid var(--line)}
-#addV{background:#fff;color:#14505C;white-space:nowrap}
+#addV{background:#fff;color:#14505C;white-space:nowrap;font-size:13px;padding:6px 11px}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 .sum{display:flex;gap:8px;margin-bottom:12px}
-.sum div{flex:1;background:var(--card);border-radius:12px;padding:10px 6px;text-align:center;font-size:13px;color:var(--mute)}
+.sum div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;font-size:13px;color:var(--mute)}
 .sum b{display:block;font-size:26px;font-weight:800;color:var(--ink)}
 .tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px}
 .tb{background:var(--card);color:var(--ink);border:1px solid var(--line);white-space:nowrap;display:flex;align-items:center;gap:6px;padding:7px 13px}
 .tb i{font-style:normal;color:var(--mute);font-weight:400}
 .tb.on{background:var(--brand);color:#fff;border-color:var(--brand)}
 .tb.on i{color:inherit}
-@media(prefers-color-scheme:dark){.tb.on{color:#0b1a1d}}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
 .dot.l0{background:var(--ok)}.dot.l1{background:var(--warn)}.dot.l2{background:var(--bad)}
-.v{background:var(--card);border-radius:14px;margin-bottom:10px;border-inline-start:6px solid var(--ok);overflow:hidden}
-.v.l1{border-color:var(--warn)}.v.l2{border-color:var(--bad)}
+.v{background:var(--card);border-radius:14px;margin-bottom:10px;border:1px solid var(--line);border-inline-start:6px solid var(--ok);overflow:hidden}
+.v.l1{border-inline-start-color:var(--warn)}.v.l2{border-inline-start-color:var(--bad)}
 .vh{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer}
-.ic{font-size:26px}
+.ic{color:var(--brand);display:flex;align-items:center}
 .vm{flex:1;min-width:0}
 .vm h2{margin:0;font-size:17px;font-weight:800}
 .vm small{color:var(--mute);margin-inline-start:6px;font-weight:400}
@@ -57,15 +54,16 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 dialog{overflow:auto;border:0;border-radius:14px;padding:18px;width:min(92vw,420px);max-height:90vh;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:#0008}
 dialog h3{margin:0 0 6px}
-label{display:block;font-size:14px;color:var(--mute);margin-top:12px}
+label,.lb{display:block;font-size:14px;color:var(--mute);margin-top:12px}
 label small{display:block;font-size:12px;margin-top:3px}
 input,select{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.seg{display:flex;gap:18px;margin-top:6px}.seg label{display:flex;align-items:center;gap:6px;margin:0;color:var(--ink);font-size:15px}.seg input{width:auto}
 .bar{display:flex;gap:8px;margin-top:18px}.bar button{flex:1}
 .foot{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:20px 0;font-size:14px}
 </style>
 </head>
 <body>
-<header><h1>מעקב צי רכב יחידת תוה"ן</h1><button id="addV">+ הוסף</button></header>
+<header><h1>מעקב צי רכב יחידת תוה"ן</h1><button id="addV">+ הוסף רכב חדש</button></header>
 <main>
 <div class="sum" id="sum"></div>
 <div class="tabs" id="tabs"></div>
@@ -81,11 +79,12 @@ input,select{width:100%;font:inherit;padding:10px;border:1px solid var(--line);b
 <dialog id="dlg"><form method="dialog" id="frm"></form></dialog>
 <script>
 const $=s=>document.querySelector(s);
-const TYPES={car:{n:'רכב',km:1,yr:1,ic:'🚗'},fork:{n:'מלגזה',km:1,yr:1,ic:'🏗️'},trl:{n:'נגרר / עגלה',km:0,yr:0,ic:'🚛'}};
+const S=b=>`<svg viewBox="0 0 48 32" width="46" height="31" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`;
+const TYPES={car:{n:'רכב',km:1,yr:1,ic:S('<path d="M4 24v-7l5-2 5-8h16l7 8 5 2v7z"/><path d="M14 15h24M24 7v8"/><circle cx="14" cy="25" r="4.5" fill="var(--card)"/><circle cx="35" cy="25" r="4.5" fill="var(--card)"/>')},fork:{n:'מלגזה',km:1,yr:1,ic:S('<path d="M9 3v23M9 24H1"/><path d="M13 25v-9h22v9"/><path d="M17 16V7h14v9"/><path d="M35 13h9v12h-9"/><circle cx="18" cy="27" r="4" fill="var(--card)"/><circle cx="36" cy="27" r="3.5" fill="var(--card)"/>')},trl:{n:'נגרר / עגלה',km:0,yr:0,ic:S('<rect x="15" y="6" width="30" height="16" rx="2"/><path d="M15 21H7"/><circle cx="5" cy="21" r="2" fill="currentColor"/><circle cx="31" cy="25" r="4.5" fill="var(--card)"/>')}};
 const TABS=[['all','הכל'],['car','רכבים'],['fork','מלגזות'],['trl','נגררים']];
 let db;try{db=JSON.parse(localStorage.getItem('fleet'))}catch(e){}
 db=db||{v:[],warnKm:1000,warnDays:30};
-db.v.forEach(v=>{v.type=v.type||'car';v.services=v.services||[]});
+db.v.forEach(v=>{v.type=v.type||'car';v.services=v.services||[];v.mInt=v.mInt||defInt(v.type)});
 let open=new Set(),tab='all',touched={};
 const save=()=>{try{localStorage.setItem('fleet',JSON.stringify(db))}catch(e){}render()};
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -97,62 +96,61 @@ const daysTo=d=>Math.round((new Date(d)-new Date(today()))/864e5);
 const addD=(d,n)=>{const x=new Date(d);x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
 const addMonths=(d,n)=>{const x=new Date(d);x.setUTCMonth(x.getUTCMonth()+n);return x.toISOString().slice(0,10)};
 const num=x=>x===''||x==null?0:Number(x);
-/* טיפול חודשי: רכב = 28 יום (ובשנתיים הראשונות 3 חודשים); מלגזה ונגרר = 3 חודשים */
-const mNext=(t,last,yr)=>{if(!last)return'';const young=yr&&new Date().getFullYear()-yr<2;return t=='car'&&!young?addD(last,28):addMonths(last,3)};
+const mNext=(i,last)=>!last?'':i==1?addD(last,28):addMonths(last,3);
+const defInt=t=>t=='car'?1:3;
 const lvl=(k,d)=>(k!=null&&k<0)||(d!=null&&d<0)?2:(k!=null&&k<=db.warnKm)||(d!=null&&d<=db.warnDays)?1:0;
 function items(v){const o=[];
  if(v.mNext){const d=daysTo(v.mNext);o.push({key:'m',name:'טיפול חודשי',k:null,d,due:v.mNext,l:lvl(null,d)})}
- if(v.aNext||v.aKm){const k=v.aKm?v.aKm-v.km:null,d=v.aNext?daysTo(v.aNext):null;o.push({key:'a',name:'טיפול שנתי',k,d,due:v.aNext,l:lvl(k,d)})}
- if(v.test){const d=daysTo(v.test);o.push({key:'t',name:'טסט',k:null,d,due:v.test,l:lvl(null,d)})}
+ if(v.aNext||v.aKm){const k=v.aKm?v.aKm-v.km:null,d=v.aNext?daysTo(v.aNext):null,l=lvl(k,d);o.push({key:'a',name:'טיפול שנתי',k,d,due:v.aNext,l});if(l>0&&v.testOk!==(v.aLast||'x'))o.push({key:'t',name:'טסט',note:'נדרש לבצע טסט',k:null,d:null,due:'',l})}
  v.services.forEach(s=>{const k=s.everyKm?s.lastKm+s.everyKm-v.km:null,due=s.everyMonths?addMonths(s.lastDate,s.everyMonths):null,d=due?daysTo(due):null;o.push({key:'s',s,name:s.name,k,d,due,l:lvl(k,d)})});
  return o.sort((a,b)=>b.l-a.l)}
 function chipT(i){const p=[];
  if(i.k!=null)p.push(i.k<0?`${fmt(-i.k)} ק״מ באיחור`:`עוד ${fmt(i.k)} ק״מ`);
  if(i.d!=null)p.push(i.d<0?`באיחור ${-i.d} ימים`:i.d==0?'היום':`בעוד ${i.d} ימים`);
  return p.join(' · ')}
+const chipS=i=>i.k!=null&&(i.d==null||lvl(i.k,null)>lvl(null,i.d))?(i.k<0?`${fmt(-i.k)} ק״מ באיחור`:`בעוד ${fmt(i.k)} ק״מ`):fdate(i.due);
 const kv=(k,x)=>x?`<div class="kv"><span>${k}</span><b>${x}</b></div>`:'';
 function card({v,it,w}){const T=TYPES[v.type],o=open.has(v.id);
  const ch=it.filter(i=>i.key=='m'||i.l>0).sort((a,b)=>(a.key!='m')-(b.key!='m'));
- let h=`<div class="v l${w} ${o?'op':''}"><div class="vh" data-t="${v.id}"><span class="ic">${T.ic}</span><div class="vm"><h2>${esc(v.name)}<small>${esc(v.plate)}</small></h2><div class="chips">${ch.map(i=>`<span class="ch l${i.l}">${esc(i.name.replace('טיפול ',''))}: ${chipT(i)||fdate(i.due)}</span>`).join('')||'<span class="ch l0">לא הוגדרו טיפולים</span>'}</div></div><span class="chev">‹</span></div>`;
- if(o){h+=`<div class="vb"><div class="kvs">${kv('סוג',T.n)}${T.yr?kv('שנת ייצור',v.year||''):''}${T.km?kv('קילומטראז׳',fmt(v.km)+' ק״מ'):''}${kv('טיפול חודשי אחרון',v.mLast&&fdate(v.mLast))}${kv('טיפול חודשי הבא',v.mNext&&fdate(v.mNext))}${kv('טיפול שנתי אחרון',v.aLast&&fdate(v.aLast))}${kv('טיפול שנתי הבא',v.aNext&&fdate(v.aNext))}${kv('ק״מ לטיפול שנתי',v.aKm?fmt(v.aKm):'')}${kv('טסט',v.test&&fdate(v.test))}</div>`;
-  h+=it.map(i=>{const b=i.key=='m'?`<button data-a="dm" data-v="${v.id}">בוצע</button>`:i.key=='a'?`<button data-a="da" data-v="${v.id}">בוצע</button>`:i.key=='t'?`<button data-a="rt" data-v="${v.id}">חדש</button>`:`<button data-a="done" data-v="${v.id}" data-s="${i.s.id}">בוצע</button> <button class="d" data-a="ds" data-v="${v.id}" data-s="${i.s.id}">✕</button>`;
-   return`<div class="row"><div><div class="t">${esc(i.name)}</div><div class="s l${i.l}">${chipT(i)}${i.due?` · ${fdate(i.due)}`:''}</div></div><div>${b}</div></div>`}).join('');
-  h+=`<div class="acts"><button data-a="qu" data-v="${v.id}">⚡ עדכון שוטף</button><button class="g" data-a="ev" data-v="${v.id}">ערוך פרטים</button><button class="g" data-a="as" data-v="${v.id}">+ טיפול נוסף</button><button class="d" data-a="dv" data-v="${v.id}">מחק</button></div></div>`}
+ let h=`<div class="v l${w} ${o?'op':''}"><div class="vh" data-t="${v.id}"><span class="ic">${T.ic}</span><div class="vm"><h2>${esc(v.name)}<small>${esc(v.plate)}</small></h2><div class="chips">${ch.map(i=>`<span class="ch l${i.l}">${i.note?'⚠ '+i.note:esc(i.name.replace('טיפול ',''))+': '+chipS(i)}</span>`).join('')||'<span class="ch l0">לא הוגדרו טיפולים</span>'}</div></div><span class="chev">‹</span></div>`;
+ if(o){h+=`<div class="vb"><div class="kvs">${kv('סוג',T.n)}${T.yr?kv('שנת ייצור',v.year||''):''}${T.km?kv('קילומטראז׳',fmt(v.km)+' ק״מ'):''}${kv('טיפול חודשי אחרון',v.mLast&&fdate(v.mLast))}${kv('טיפול חודשי הבא',v.mNext&&fdate(v.mNext))}${kv('טיפול שנתי אחרון',v.aLast&&fdate(v.aLast))}${kv('טיפול שנתי הבא',v.aNext&&fdate(v.aNext))}${kv('ק״מ לטיפול שנתי',v.aKm?fmt(v.aKm):'')}</div>`;
+  h+=it.map(i=>{const b=i.key=='m'?`<button data-a="dm" data-v="${v.id}">בוצע</button>`:i.key=='a'?`<button data-a="da" data-v="${v.id}">בוצע</button>`:i.key=='t'?`<button data-a="tk" data-v="${v.id}">בוצע טסט</button>`:`<button data-a="done" data-v="${v.id}" data-s="${i.s.id}">בוצע</button> <button class="d" data-a="ds" data-v="${v.id}" data-s="${i.s.id}">✕</button>`;
+   return`<div class="row"><div><div class="t">${esc(i.name)}</div><div class="s l${i.l}">${i.note||`${chipT(i)}${i.due?` · ${fdate(i.due)}`:''}`}</div></div><div>${b}</div></div>`}).join('');
+  h+=`<div class="acts"><button data-a="qu" data-v="${v.id}">⚡ עדכון שוטף</button><button class="g" data-a="ev" data-v="${v.id}">ערוך פרטים</button><button class="d" data-a="dv" data-v="${v.id}">מחק</button></div></div>`}
  return h+'</div>'}
 function render(){
  const A=db.v.map(v=>{const it=items(v);return{v,it,w:Math.max(0,...it.map(i=>i.l))}});
  const by=t=>A.filter(x=>t=='all'||x.v.type==t);
  $('#sum').innerHTML=[['רכבים במעקב',A.length,''],['מתקרבים',A.filter(x=>x.w==1).length,'var(--warn)'],['באיחור',A.filter(x=>x.w==2).length,'var(--bad)']].map(([a,b,c])=>`<div><b ${c?`style="color:${c}"`:''}>${b}</b>${a}</div>`).join('');
  $('#tabs').innerHTML=TABS.map(([k,n])=>{const L=by(k);return`<button class="tb ${k==tab?'on':''}" data-tab="${k}">${n} <i>${L.length}</i>${L.some(x=>x.w==2)?'<span class="dot l2"></span>':L.some(x=>x.w==1)?'<span class="dot l1"></span>':''}</button>`}).join('');
- const L=by(tab).sort((a,b)=>b.w-a.w||a.v.name.localeCompare(b.v.name,'he'));
- $('#list').innerHTML=L.length?L.map(card).join(''):'<div class="empty">אין כאן רכבים עדיין.<br>לחץ על ״+ הוסף״ כדי להתחיל.</div>'}
+ const L=by(tab).sort((a,b)=>Object.keys(TYPES).indexOf(a.v.type)-Object.keys(TYPES).indexOf(b.v.type)||a.v.name.localeCompare(b.v.name,'he'));
+ $('#list').innerHTML=L.length?L.map(card).join(''):'<div class="empty">אין כאן רכבים עדיין.<br>לחץ על ״+ הוסף רכב חדש״ כדי להתחיל.</div>'}
 function form(title,fields,ok,okLabel='שמור'){const f=$('#frm');f.oninput=f.onchange=null;
- f.innerHTML=`<h3>${esc(title)}</h3>`+fields.map(x=>`<label>${x.l}${x.o?`<select name="${x.k}">${x.o.map(([a,b])=>`<option value="${a}" ${a==x.v?'selected':''}>${b}</option>`).join('')}</select>`:`<input name="${x.k}" type="${x.t||'text'}" value="${esc(x.v)}" ${x.r?'required':''} ${x.t=='number'?'inputmode="numeric" min="0"':''}>`}${x.h?`<small>${x.h}</small>`:''}</label>`).join('')+`<div class="bar"><button type="submit">${okLabel}</button><button type="button" class="g" id="cx">ביטול</button></div>`;
+ f.innerHTML=`<h3>${esc(title)}</h3>`+fields.map(x=>x.rad?`<div class="lb">${x.l}<div class="seg">${x.rad.map(([a,b])=>`<label><input type="radio" name="${x.k}" value="${a}" ${a==x.v?'checked':''}>${b}</label>`).join('')}</div></div>`:`<label>${x.l}${x.r?' *':''}${x.o?`<select name="${x.k}">${x.o.map(([a,b])=>`<option value="${a}" ${a==x.v?'selected':''}>${b}</option>`).join('')}</select>`:`<input name="${x.k}" type="${x.t||'text'}" value="${esc(x.v)}" ${x.r?'required':''} ${x.t=='number'?'inputmode="numeric" min="0"':''}>`}${x.h?`<small>${x.h}</small>`:''}</label>`).join('')+`<div class="bar"><button type="submit">${okLabel}</button><button type="button" class="g" id="cx">ביטול</button></div>`;
  $('#cx').onclick=()=>$('#dlg').close();
  f.onsubmit=e=>{e.preventDefault();ok(Object.fromEntries(new FormData(f)));$('#dlg').close()};
  if(!$('#dlg').open)$('#dlg').showModal()}
 function vForm(d,v){const T=TYPES[d.type],cur=()=>Object.fromEntries(new FormData($('#frm')));
- const F=[{k:'type',l:'סוג',o:Object.entries(TYPES).map(([k,t])=>[k,t.n]),v:d.type},{k:'name',l:'שם ודגם',v:d.name,r:1},{k:'plate',l:'מספר רישוי',v:d.plate}];
+ const F=[{k:'type',l:'סוג',o:Object.entries(TYPES).map(([k,t])=>[k,t.n]),v:d.type},{k:'name',l:'שם ודגם',v:d.name,r:1},{k:'plate',l:'מספר רישוי',v:d.plate,r:1}];
  if(T.yr)F.push({k:'year',l:'שנת ייצור',t:'number',v:d.year||'',r:1});
  if(T.km)F.push({k:'km',l:'קילומטראז׳ נוכחי',t:'number',v:d.km??'',r:1});
- F.push({k:'mLast',l:'מועד טיפול חודשי אחרון',t:'date',v:d.mLast,h:v?'':'הטיפול החודשי הבא יחושב אוטומטית. אפשר לשנות אותו בעריכה.'},
-  ...(v?[{k:'mNext',l:'מועד טיפול חודשי הבא',t:'date',v:d.mNext,h:d.type=='car'?'מחושב אוטומטית: 28 יום אחרי הטיפול האחרון (3 חודשים בשנתיים הראשונות). אפשר לערוך.':'מחושב אוטומטית: 3 חודשים אחרי הטיפול האחרון. אפשר לערוך.'}]:[]),
-  {k:'aLast',l:'מועד טיפול שנתי אחרון',t:'date',v:d.aLast},
-  ...(v?[{k:'aNext',l:'מועד טיפול שנתי הבא',t:'date',v:d.aNext,h:'שנה אחרי הטיפול השנתי האחרון. אפשר לערוך.'}]:[]));
- if(T.km)F.push({k:'aKm',l:'או: ק״מ לטיפול שנתי (אופציונלי)',t:'number',v:d.aKm||'',h:'ההתראה תופיע לפי מה שמגיע קודם: התאריך או הקילומטראז׳.'});
- F.push({k:'test',l:'תאריך טסט (אופציונלי)',t:'date',v:d.test});
- form(v?'עריכת פרטים':'הוספה למעקב',F,f=>{
-  const r={type:f.type,name:f.name,plate:f.plate||'',year:num(f.year),km:num(f.km),mLast:f.mLast||'',mNext:f.mNext||'',aLast:f.aLast||'',aNext:f.aNext||'',aKm:num(f.aKm),test:f.test||''};
-  if(!r.mNext)r.mNext=mNext(r.type,r.mLast,r.year);
+ F.push({k:'mInt',l:'תדירות טיפול חודשי',rad:[[1,'כל חודש'],[3,'כל 3 חודשים']],v:d.mInt||defInt(d.type)},
+  {k:'mLast',l:'מועד טיפול חודשי אחרון',t:'date',v:d.mLast,r:1,h:v?'':'הטיפול החודשי הבא יחושב אוטומטית. אפשר לשנות אותו בעריכה.'},
+  ...(v?[{k:'mNext',l:'מועד טיפול חודשי הבא',t:'date',v:d.mNext,r:1,h:'מחושב אוטומטית לפי התדירות. אפשר לערוך.'}]:[]),
+  {k:'aLast',l:'מועד טיפול שנתי אחרון',t:'date',v:d.aLast,r:1},
+  ...(v?[{k:'aNext',l:'מועד טיפול שנתי הבא',t:'date',v:d.aNext,r:1,h:'שנה אחרי הטיפול השנתי האחרון. אפשר לערוך.'}]:[]));
+ if(T.km)F.push({k:'aKm',l:'ק״מ לטיפול שנתי',t:'number',v:d.aKm||'',r:1,h:'הטיפול השנתי יתבצע לפי התאריך או הקילומטראז׳, מה שמגיע קודם.'});
+ form(v?'עריכת פרטים':'הוספת רכב חדש',F,f=>{
+  const r={type:f.type,name:f.name,plate:f.plate||'',year:num(f.year),km:num(f.km),mInt:num(f.mInt)||defInt(f.type),mLast:f.mLast||'',mNext:f.mNext||'',aLast:f.aLast||'',aNext:f.aNext||'',aKm:num(f.aKm)};
+  if(!r.mNext)r.mNext=mNext(r.mInt,r.mLast);
   if(!r.aNext&&r.aLast)r.aNext=addMonths(r.aLast,12);
   if(v)Object.assign(v,r);else{const n={id:uid(),services:[],...r};db.v.push(n);open.add(n.id)}
-  tab='all';save()});
+  save()});
  const fr=$('#frm');
- fr.onchange=e=>{if(e.target.name=='type'){const c=cur();if(!touched.mNext&&c.mLast)c.mNext=mNext(c.type,c.mLast,num(c.year));vForm({...d,...c},v)}};
+ fr.onchange=e=>{if(e.target.name=='type'){const c=cur();if(!v)c.mInt=defInt(c.type);if(c.mLast)c.mNext=mNext(+c.mInt,c.mLast);vForm({...d,...c},v)}};
  fr.oninput=e=>{const n=e.target.name,g=k=>fr.elements[k];
-  if(n=='mNext'||n=='aNext'){touched[n]=1;return}
-  if((n=='mLast'||n=='year')&&g('mNext')&&!touched.mNext&&g('mLast').value)g('mNext').value=mNext(g('type').value,g('mLast').value,num(g('year')?.value));
-  if(n=='aLast'&&g('aNext')&&!touched.aNext&&g('aLast').value)g('aNext').value=addMonths(g('aLast').value,12)}}
+  if((n=='mInt'||n=='mLast')&&g('mNext')&&g('mLast').value)g('mNext').value=mNext(+g('mInt').value,g('mLast').value);
+  if(n=='aLast'&&g('aNext')&&g('aLast').value)g('aNext').value=addMonths(g('aLast').value,12)}}
 const V=id=>db.v.find(x=>x.id==id);
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;render()}};
 $('#list').onclick=e=>{
@@ -161,23 +159,22 @@ $('#list').onclick=e=>{
  const b=e.target.closest('button');if(!b)return;
  const v=V(b.dataset.v),a=b.dataset.a,T=TYPES[v.type];
  if(a=='km')form(`ק״מ נוכחי – ${v.name}`,[{k:'km',l:'קילומטראז׳',t:'number',v:v.km,r:1}],f=>{v.km=num(f.km);save()});
- if(a=='qu')form(`עדכון שוטף – ${v.name}`,[...(T.km?[{k:'km',l:'קילומטראז׳ נוכחי',t:'number',v:v.km,r:1}]:[]),{k:'m',l:'מועד טיפול חודשי אחרון',t:'date',v:v.mLast||'',h:'שנה רק אם בוצע טיפול חודשי חדש. הטיפול הבא יחושב אוטומטית.'}],f=>{if(T.km)v.km=num(f.km);if(f.m&&f.m!=v.mLast){v.mLast=f.m;v.mNext=mNext(v.type,f.m,v.year)}save()});
- if(a=='dm')form('טיפול חודשי בוצע',[{k:'d',l:'תאריך הטיפול',t:'date',v:today(),r:1}],f=>{v.mLast=f.d;v.mNext=mNext(v.type,f.d,v.year);save()},'סמן כבוצע');
- if(a=='da')form('טיפול שנתי בוצע',[{k:'d',l:'תאריך הטיפול',t:'date',v:today(),r:1},...(T.km?[{k:'k',l:'ק״מ לטיפול שנתי הבא (אופציונלי)',t:'number'}]:[])],f=>{v.aLast=f.d;v.aNext=addMonths(f.d,12);v.aKm=num(f.k);save()},'סמן כבוצע');
- if(a=='as')form('טיפול נוסף',[{k:'name',l:'סוג טיפול (למשל: בלמים)',r:1},...(T.km?[{k:'ek',l:'כל כמה ק״מ (אופציונלי)',t:'number'}]:[]),{k:'em',l:'כל כמה חודשים (אופציונלי)',t:'number'},...(T.km?[{k:'lk',l:'ק״מ בטיפול האחרון',t:'number',v:v.km}]:[]),{k:'ld',l:'תאריך טיפול אחרון',t:'date',v:today()}],f=>{v.services.push({id:uid(),name:f.name,everyKm:num(f.ek),everyMonths:num(f.em),lastKm:num(f.lk),lastDate:f.ld||today()});save()});
+ if(a=='qu')form(`עדכון שוטף – ${v.name}`,[...(T.km?[{k:'km',l:'קילומטראז׳ נוכחי',t:'number',v:v.km,r:1}]:[]),{k:'m',l:'מועד טיפול חודשי אחרון',t:'date',v:v.mLast||'',h:'שנה רק אם בוצע טיפול חודשי חדש. הטיפול הבא יחושב אוטומטית.'}],f=>{if(T.km)v.km=num(f.km);if(f.m&&f.m!=v.mLast){v.mLast=f.m;v.mNext=mNext(v.mInt,f.m)}save()});
+ if(a=='dm')form('טיפול חודשי בוצע',[{k:'d',l:'תאריך הטיפול',t:'date',v:today(),r:1}],f=>{v.mLast=f.d;v.mNext=mNext(v.mInt,f.d);save()},'סמן כבוצע');
+ if(a=='da')form('טיפול שנתי בוצע',[{k:'d',l:'תאריך הטיפול',t:'date',v:today(),r:1},...(T.km?[{k:'k',l:'ק״מ לטיפול שנתי הבא',t:'number',r:1}]:[])],f=>{v.aLast=f.d;v.aNext=addMonths(f.d,12);v.aKm=num(f.k);save()},'סמן כבוצע');
  if(a=='done'){const s=v.services.find(x=>x.id==b.dataset.s);form(`בוצע: ${s.name}`,[...(T.km?[{k:'lk',l:'ק״מ בעת הטיפול',t:'number',v:v.km,r:1}]:[]),{k:'ld',l:'תאריך',t:'date',v:today(),r:1}],f=>{s.lastKm=num(f.lk);s.lastDate=f.ld;if(s.lastKm>v.km)v.km=s.lastKm;save()},'סמן כבוצע')}
  if(a=='ds'&&confirm('למחוק את הטיפול?')){v.services=v.services.filter(x=>x.id!=b.dataset.s);save()}
- if(a=='rt')form(`טסט – ${v.name}`,[{k:'t',l:'תאריך טסט הבא',t:'date',v:v.test||'',r:1}],f=>{v.test=f.t;save()});
+ if(a=='tk'&&confirm('לסמן שבוצע טסט?')){v.testOk=v.aLast||'x';save()}
  if(a=='ev'){touched={mNext:1,aNext:1};vForm({...v},v)}
  if(a=='dv'&&confirm(`למחוק את ${v.name}?`)){db.v=db.v.filter(x=>x!=v);save()}};
 $('#addV').onclick=()=>{touched={};vForm({type:tab=='all'?'car':tab})};
 $('#set').onclick=()=>form('מתי להתריע?',[{k:'k',l:'התראה כשנותרו ק״מ',t:'number',v:db.warnKm,r:1},{k:'d',l:'התראה כשנותרו ימים',t:'number',v:db.warnDays,r:1}],f=>{db.warnKm=num(f.k);db.warnDays=num(f.d);save()});
 $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download=`fleet-${today()}.json`;a.click()};
 $('#imp').onclick=()=>$('#file').click();
-$('#file').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.v))throw 0;d.v.forEach(v=>{v.type=v.type||'car';v.services=v.services||[]});db=d;save()}catch(x){alert('קובץ לא תקין')}};
+$('#file').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.v))throw 0;d.v.forEach(v=>{v.type=v.type||'car';v.services=v.services||[];v.mInt=v.mInt||defInt(v.type)});db=d;save()}catch(x){alert('קובץ לא תקין')}};
 function notify(){
  if(!('Notification' in window)||Notification.permission!='granted')return;
- const n=db.v.flatMap(v=>items(v).filter(i=>i.l>0).map(i=>`${v.name}: ${i.name} – ${chipT(i)}`));
+ const n=db.v.flatMap(v=>items(v).filter(i=>i.l>0).map(i=>`${v.name}: ${i.name} – ${i.note||chipT(i)}`));
  if(n.length)navigator.serviceWorker?.ready.then(r=>r.showNotification('תזכורת טיפולים',{body:n.slice(0,5).join('\n'),tag:'fleet'})).catch(()=>new Notification('תזכורת טיפולים',{body:n.join('\n')}))}
 $('#notif').onclick=async()=>{if(!('Notification' in window))return alert('הדפדפן לא תומך בהתראות');if(await Notification.requestPermission()=='granted')notify()};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
