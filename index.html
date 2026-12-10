@@ -17,7 +17,7 @@ html,body{overflow-x:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Heebo,system-ui,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:var(--brand);color:#fff;position:sticky;top:0;z-index:5}
 header h1{font-size:18px;font-weight:800;margin:0;line-height:1.25}
-main{padding:12px;max-width:680px;margin:auto}
+main{padding:12px 12px 90px;max-width:680px;margin:auto}
 button{font:inherit;border:0;border-radius:10px;padding:9px 14px;background:var(--brand);color:#fff;cursor:pointer;font-weight:600}
 button.g{background:transparent;color:var(--brand);border:1px solid var(--line)}
 button.d{background:transparent;color:var(--bad);border:1px solid var(--line)}
@@ -63,6 +63,24 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .pb i{display:block;height:100%;border-radius:4px;background:var(--ok);transition:width .4s}
 .pb i.l1{background:var(--warn)}.pb i.l2{background:var(--bad)}
 .row>div:first-child{flex:1}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{flex:1;background:none;color:var(--mute);border-radius:0;padding:8px 4px;font-size:13px}
+nav button span{display:block;font-size:20px}nav button.on{color:var(--brand)}
+.wk{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.wk b{font-size:16px}
+.as{padding:8px 10px;margin-top:6px;background:var(--bg);border-radius:8px;cursor:pointer}
+.as small{color:var(--mute)}.wn{color:var(--warn);font-size:13px;font-weight:600}.wn.r{color:var(--bad)}
+.em{color:var(--mute);font-size:13px;padding:6px 0}
+.mg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;margin-bottom:10px}
+.mg .wd{text-align:center;font-size:12px;color:var(--mute)}
+.mg .c{height:42px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:14px;cursor:pointer;border:1px solid transparent}
+.mg .c.td{border-color:var(--brand);font-weight:800}
+.mg .c.sl{background:var(--brand);color:#fff}
+.mg .ds{display:flex;gap:2px;height:6px}
+.mg .ds i{width:6px;height:6px;border-radius:50%;background:var(--brand)}
+.mg .ds i.r{background:var(--bad)}
+.mg .c.sl .ds i{background:#fff}.mg .c.sl .ds i.r{background:#ffb4ab}
+.dph{display:flex;gap:8px;align-items:baseline;margin:4px 2px}.dph span{color:var(--mute);font-size:14px}.dph small{color:var(--mute);margin-inline-start:auto}
+.ar{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.ar button{padding:4px 10px;font-size:13px;flex:none}
 .empty{text-align:center;color:var(--mute);padding:40px 10px}
 dialog{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;border:0;border-radius:14px;padding:18px;width:min(92vw,420px);max-height:90vh;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:#0008}
@@ -78,6 +96,7 @@ input,select{min-width:0;max-width:100%;display:block;width:100%;font:inherit;fo
 <body>
 <header><h1>מעקב צי רכב יחידת תוה"ן</h1><button id="addV">+ הוסף רכב חדש</button></header>
 <main>
+<div id="fleet">
 <div class="sum" id="sum"></div>
 <div class="tabs" id="tabs"></div>
 <div class="hint">💡 החלק רכב ימינה לסימון טיפול חודשי, שמאלה לעדכון ק״מ. לחיצה על הרכב פותחת אותו.</div>
@@ -89,7 +108,10 @@ input,select{min-width:0;max-width:100%;display:block;width:100%;font:inherit;fo
 <button class="g" id="set">הגדרות התראה</button>
 </div>
 <input type="file" id="file" accept=".json" hidden>
+</div>
+<div id="cal" hidden></div>
 </main>
+<nav id="nav"><button data-v="fleet"><span>🚗</span>צי</button><button data-v="cal"><span>📅</span>יומן שבועי</button></nav>
 <dialog id="dlg"><form method="dialog" id="frm"></form></dialog>
 <script>
 const $=s=>document.querySelector(s);
@@ -97,9 +119,9 @@ const S=b=>`<svg viewBox="0 0 48 32" width="46" height="31" fill="none" stroke="
 const TYPES={car:{n:'רכב',km:1,yr:1,ic:S('<path d="M4 24v-7l5-2 5-8h16l7 8 5 2v7z"/><path d="M14 15h24M24 7v8"/><circle cx="14" cy="25" r="4.5" fill="var(--card)"/><circle cx="35" cy="25" r="4.5" fill="var(--card)"/>')},fork:{n:'מלגזה',km:1,yr:1,ic:S('<path d="M9 3v23M9 24H1"/><path d="M13 25v-9h22v9"/><path d="M17 16V7h14v9"/><path d="M35 13h9v12h-9"/><circle cx="18" cy="27" r="4" fill="var(--card)"/><circle cx="36" cy="27" r="3.5" fill="var(--card)"/>')},trl:{n:'נגרר / עגלה',km:0,yr:0,ic:S('<rect x="15" y="6" width="30" height="16" rx="2"/><path d="M15 21H7"/><circle cx="5" cy="21" r="2" fill="currentColor"/><circle cx="31" cy="25" r="4.5" fill="var(--card)"/>')}};
 const TABS=[['all','הכל'],['car','רכבים'],['fork','מלגזות'],['trl','נגררים']];
 let db;try{db=JSON.parse(localStorage.getItem('fleet'))}catch(e){}
-db=db||{v:[],warnKm:1000,warnDays:30};
+db=db||{v:[],warnKm:1000,warnDays:30};db.asg=db.asg||[];
 db.v.forEach(v=>{v.type=v.type||'car';v.services=v.services||[];v.mInt=v.mInt||defInt(v.type);if(v.aKm0==null)v.aKm0=v.km||0});
-let open=new Set(),tab='all',touched={},swp=null,swiped=0;
+let open=new Set(),tab='all',touched={},swp=null,swiped=0,view='fleet',mOff=0,selDay='';
 const save=()=>{try{localStorage.setItem('fleet',JSON.stringify(db))}catch(e){}render()};
 const uid=()=>Math.random().toString(36).slice(2,9);
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
@@ -136,6 +158,7 @@ function card({v,it,w}){const T=TYPES[v.type],o=open.has(v.id);
   h+=`<div class="acts"><button data-a="qu" data-v="${v.id}">⚡ עדכון שוטף</button><button class="g" data-a="ev" data-v="${v.id}">ערוך פרטים</button><button class="d" data-a="dv" data-v="${v.id}">מחק</button></div></div>`}
  return`<div class="sw" data-id="${v.id}"><div class="swbg"><span>✔ טיפול חודשי בוצע</span>${T.km?'<span>🛣 עדכון ק״מ</span>':''}</div>${h}</div></div>`}
 function render(){
+ navUi();if(view=='cal')return renderCal();
  const A=db.v.map(v=>{const it=items(v);return{v,it,w:Math.max(0,...it.map(i=>i.l))}});
  const by=t=>A.filter(x=>t=='all'||x.v.type==t);
  $('#sum').innerHTML=[['רכבים במעקב',A.length,''],['מתקרבים',A.filter(x=>x.w==1).length,'var(--warn)'],['באיחור',A.filter(x=>x.w==2).length,'var(--bad)']].map(([a,b,c])=>`<div><b ${c?`style="color:${c}"`:''}>${b}</b>${a}</div>`).join('');
@@ -185,7 +208,36 @@ $('#list').onclick=e=>{if(Date.now()-swiped<350)return;
  if(a=='ds'&&confirm('למחוק את הטיפול?')){v.services=v.services.filter(x=>x.id!=b.dataset.s);save()}
  if(a=='tk'&&confirm('לסמן שבוצע טסט?')){v.testOk=v.aLast||'x';save()}
  if(a=='ev'){touched={mNext:1,aNext:1};vForm({...v},v)}
- if(a=='dv'&&confirm(`למחוק את ${v.name}?`)){db.v=db.v.filter(x=>x!=v);save()}};
+ if(a=='dv'&&confirm(`למחוק את ${v.name}?`)){db.v=db.v.filter(x=>x!=v);db.asg=db.asg.filter(x=>x.vid!=v.id);save()}};
+function navUi(){$('#fleet').hidden=view!='fleet';$('#cal').hidden=view!='cal';document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==view));$('#addV').textContent=view=='cal'?'+ שיבוץ חדש':'+ הוסף רכב חדש'}
+const DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const ordV=(a,b)=>Object.keys(TYPES).indexOf(a.type)-Object.keys(TYPES).indexOf(b.type)||a.name.localeCompare(b.name,'he');
+function renderCal(){
+ const t=today(),b=new Date(t);b.setUTCDate(1);b.setUTCMonth(b.getUTCMonth()+mOff);
+ const first=b.toISOString().slice(0,10),ym=first.slice(0,7),n=new Date(Date.UTC(b.getUTCFullYear(),b.getUTCMonth()+1,0)).getUTCDate(),st=addD(first,-b.getUTCDay()),wks=Math.ceil((b.getUTCDay()+n)/7);
+ if(!selDay||selDay.slice(0,7)!=ym)selDay=mOff==0?t:first;
+ const as=db.asg.filter(a=>V(a.vid)),clash=a=>as.some(c=>c.id!=a.id&&c.vid==a.vid&&a.from<=c.to&&c.from<=a.to),on=d=>as.filter(a=>a.from<=d&&d<=a.to);
+ let h=`<div class="wk"><button class="g" data-w="-1">›</button><b style="flex:1;text-align:center">${b.toLocaleDateString('he-IL',{month:'long',year:'numeric',timeZone:'UTC'})}</b>${mOff?'<button class="g" data-w="0" style="margin-inline-end:6px">היום</button>':''}<button class="g" data-w="1">‹</button></div><div class="mg">`+'אבגדהוש'.split('').map(x=>`<div class="wd">${x}</div>`).join('');
+ for(let i=0;i<wks*7;i++){const d=addD(st,i);
+  h+=d.slice(0,7)!=ym?'<div></div>':`<div class="c ${d==t?'td':''} ${d==selDay?'sl':''}" data-day="${d}">${+d.slice(8)}<div class="ds">${on(d).slice(0,4).map(a=>`<i class="${clash(a)?'r':''}"></i>`).join('')}</div></div>`}
+ const L=on(selDay).sort((a,c)=>ordV(V(a.vid),V(c.vid)));
+ h+=`</div><div class="dph"><b>יום ${DN[new Date(selDay).getUTCDay()]}</b><span>${fdate(selDay)}</span><small>${L.length?L.length+' שיבוצים':''}</small></div>`+(L.map(a=>{const v=V(a.vid),f=items(v).filter(x=>x.l>0&&(!x.due||x.due<=a.to)).map(x=>x.name);
+  return`<div class="as" data-e="${a.id}"><div class="ar"><div><b>${esc(v.name)}</b> <small>${esc(v.plate)}</small><div>${esc(a.task)}${a.person?' · '+esc(a.person):''}${a.to>a.from?` <small>(${fdate(a.from)} – ${fdate(a.to)})</small>`:''}</div></div><button class="d" data-del="${a.id}">מחק</button></div>${clash(a)?'<div class="wn r">⚠ הרכב משובץ פעמיים באותם תאריכים</div>':''}${f.length?`<div class="wn">⚠ ${esc(f.join(', '))}</div>`:''}</div>`}).join('')||'<div class="em">אין שיבוצים ביום זה</div>');
+ $('#cal').innerHTML=h}
+function asgForm(a={}){const e=a.id?a:null;
+ if(!db.v.length)return alert('קודם הוסף רכבים בלשונית ״צי״');
+ const vs=[...db.v].sort(ordV).map(v=>[v.id,v.name+(v.plate?' · '+v.plate:'')]);
+ form(e?'עריכת שיבוץ':'שיבוץ חדש',[{k:'vid',l:'רכב',o:vs,v:a.vid||vs[0][0]},{k:'task',l:'משימה',v:a.task||'',r:1},{k:'person',l:'שם / גורם מבצע',v:a.person||''},{k:'from',l:'מתאריך',t:'date',v:a.from||today(),r:1},{k:'to',l:'עד תאריך',t:'date',v:a.to||a.from||today(),r:1}],f=>{
+  const r={vid:f.vid,task:f.task,person:f.person||'',from:f.from,to:f.to<f.from?f.from:f.to};
+  if(e)Object.assign(e,r);else db.asg.push({id:uid(),...r});
+  save()});
+ if(e){$('#frm .bar').insertAdjacentHTML('beforeend','<button type="button" class="d" id="dl">מחק</button>');
+  $('#dl').onclick=()=>{if(confirm('למחוק את השיבוץ?')){db.asg=db.asg.filter(x=>x.id!=e.id);$('#dlg').close();save()}}}}
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;scrollTo(0,0);render()}};
+$('#cal').onclick=e=>{const w=e.target.closest('[data-w]');if(w){mOff=w.dataset.w=='0'?0:mOff+Number(w.dataset.w);selDay='';return render()}
+ const x=e.target.closest('[data-del]');if(x){if(confirm('למחוק את השיבוץ?')){db.asg=db.asg.filter(a=>a.id!=x.dataset.del);save()}return}
+ const d=e.target.closest('[data-day]');if(d){selDay=d.dataset.day;return render()}
+ const r=e.target.closest('[data-e]');if(r)asgForm(db.asg.find(a=>a.id==r.dataset.e))};
 const L=$('#list');
 L.addEventListener('touchstart',e=>{const h=e.target.closest('.vh');if(!h||e.touches.length>1){swp=null;return}const c=h.parentElement,t=e.touches[0];swp={c,w:c.parentElement,x:t.clientX,y:t.clientY,dx:0,on:0,no:0,id:c.parentElement.dataset.id}},{passive:true});
 L.addEventListener('touchmove',e=>{const q=swp;if(!q||q.no)return;const t=e.touches[0],dx=t.clientX-q.x,dy=t.clientY-q.y;
@@ -196,11 +248,11 @@ L.addEventListener('touchmove',e=>{const q=swp;if(!q||q.no)return;const t=e.touc
 const swEnd=e=>{const q=swp;swp=null;if(!q||!q.on)return;swiped=Date.now();q.c.style.transition='transform .2s';q.c.style.transform='';setTimeout(()=>q.w.classList.remove('drag'),200);
  if(e.type=='touchend'){const v=V(q.id);if(q.dx>=80)dmForm(v);else if(q.dx<=-80)kmForm(v)}};
 L.addEventListener('touchend',swEnd);L.addEventListener('touchcancel',swEnd);
-$('#addV').onclick=()=>{touched={};vForm({type:tab=='all'?'car':tab})};
+$('#addV').onclick=()=>{if(view=='cal')return asgForm({from:selDay||today(),to:selDay||today()});touched={};vForm({type:tab=='all'?'car':tab})};
 $('#set').onclick=()=>form('מתי להתריע?',[{k:'k',l:'התראה כשנותרו ק״מ',t:'number',v:db.warnKm,r:1},{k:'d',l:'התראה כשנותרו ימים',t:'number',v:db.warnDays,r:1}],f=>{db.warnKm=num(f.k);db.warnDays=num(f.d);save()});
 $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download=`fleet-${today()}.json`;a.click()};
 $('#imp').onclick=()=>$('#file').click();
-$('#file').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.v))throw 0;d.v.forEach(v=>{v.type=v.type||'car';v.services=v.services||[];v.mInt=v.mInt||defInt(v.type);if(v.aKm0==null)v.aKm0=v.km||0});db=d;save()}catch(x){alert('קובץ לא תקין')}};
+$('#file').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.v))throw 0;d.v.forEach(v=>{v.type=v.type||'car';v.services=v.services||[];v.mInt=v.mInt||defInt(v.type);if(v.aKm0==null)v.aKm0=v.km||0});d.asg=d.asg||[];db=d;save()}catch(x){alert('קובץ לא תקין')}};
 function notify(){
  if(!('Notification' in window)||Notification.permission!='granted')return;
  const n=db.v.flatMap(v=>items(v).filter(i=>i.l>0).map(i=>`${v.name}: ${i.name} – ${i.note||chipT(i)}`));
