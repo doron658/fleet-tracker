@@ -79,6 +79,9 @@ nav button span{display:block;font-size:20px}nav button.on{color:var(--brand)}
 .mg .ds i{width:6px;height:6px;border-radius:50%;background:var(--brand)}
 .mg .ds i.r{background:var(--bad)}
 .mg .c.sl .ds i{background:#fff}.mg .c.sl .ds i.r{background:#ffb4ab}
+.mg .ds i.mt{background:#E8890C}.mg .ds i.mt.r{background:var(--bad)}.mg .c.sl .ds i.mt{background:#FFC46B}.mg .c.sl .ds i.mt.r{background:#ffb4ab}
+.lg{display:flex;gap:14px;justify-content:center;font-size:12px;color:var(--mute);margin:-4px 0 10px}.lg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:4px;background:var(--brand)}.lg i.mt{background:#E8890C}
+.mrow{border-inline-start:4px solid #E8890C}.mrow.l2{border-inline-start-color:var(--bad)}.mrow .mt{font-size:14px;color:var(--mute)}
 .dph{display:flex;gap:8px;align-items:baseline;margin:4px 2px}.dph span{color:var(--mute);font-size:14px}.dph small{color:var(--mute);margin-inline-start:auto}
 .ar{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.ar button{padding:4px 10px;font-size:13px;flex:none}
 .pl{display:inline-block;direction:ltr;unicode-bidi:isolate;background:#FFD21F;color:#111;font-weight:800;font-size:13px;letter-spacing:.6px;padding:1px 9px;border-radius:5px;border:1px solid #C9A400;margin-top:4px}
@@ -224,16 +227,26 @@ const ordV=(a,b)=>Object.keys(TYPES).indexOf(a.type)-Object.keys(TYPES).indexOf(
 function asgWarn(a){const v=V(a.vid);if(!v)return[];return items(v).flatMap(x=>{
  if(x.due){if(x.due>a.to)return[];return[x.due<a.from?`${x.name}: ${x.due<today()?'באיחור':'נדרש'} (${fdate(x.due)}), לפני תחילת השיבוץ`:`${x.name} חל במהלך השיבוץ (${fdate(x.due)})`]}
  return x.l>0?[x.note||`${x.name}: ${chipT(x)}`]:[]})}
+const MN={m:'טיפול חודשי',a:'טיפול שנתי',t:'טסט'};
+function mtOcc(from,to){const o=[];
+ db.v.forEach(v=>{const it=items(v),L=k=>it.find(i=>i.key==k)?.l||0;
+  const add=(due,step,name,l)=>{if(!due)return;let d=due,n=0;while(d<=to&&n<400){if(d>=from)o.push({v,d,name,l:n?0:l,proj:n>0});d=step(d);n++}};
+  add(v.mNext,d=>addD(d,(v.mInt||defInt(v.type))==1?28:84),MN.m,L('m'));
+  add(v.aNext,d=>addMonths(d,12),MN.a,L('a'));
+  add(v.test,d=>addMonths(d,12),MN.t,L('t'));
+  v.services.forEach(s=>{if(s.everyMonths&&s.lastDate){const l=it.find(i=>i.s===s)?.l||0;add(addMonths(s.lastDate,s.everyMonths),d=>addMonths(d,s.everyMonths),s.name,l)}})});
+ return o.sort((x,y)=>y.l-x.l||ordV(x.v,y.v))}
 function renderCal(){
  const t=today(),b=new Date(t);b.setUTCDate(1);b.setUTCMonth(b.getUTCMonth()+mOff);
  const first=b.toISOString().slice(0,10),ym=first.slice(0,7),n=new Date(Date.UTC(b.getUTCFullYear(),b.getUTCMonth()+1,0)).getUTCDate(),st=addD(first,-b.getUTCDay()),wks=Math.ceil((b.getUTCDay()+n)/7);
  if(!selDay||selDay.slice(0,7)!=ym)selDay=mOff==0?t:first;
+ const MO=mtOcc(st,addD(st,wks*7)),mt=d=>MO.filter(x=>x.d==d);
  const as=db.asg.filter(a=>V(a.vid)),clash=a=>as.some(c=>c.id!=a.id&&c.vid==a.vid&&a.from<=c.to&&c.from<=a.to),on=d=>as.filter(a=>a.from<=d&&d<=a.to);
  let h=`<div class="wk"><button class="g" data-w="-1">›</button><b style="flex:1;text-align:center">${b.toLocaleDateString('he-IL',{month:'long',year:'numeric',timeZone:'UTC'})}</b>${mOff?'<button class="g" data-w="0" style="margin-inline-end:6px">היום</button>':''}<button class="g" data-w="1">‹</button></div><div class="mg">`+'אבגדהוש'.split('').map(x=>`<div class="wd">${x}</div>`).join('');
  for(let i=0;i<wks*7;i++){const d=addD(st,i);
-  h+=d.slice(0,7)!=ym?'<div></div>':`<div class="c ${d==t?'td':''} ${d==selDay?'sl':''}" data-day="${d}">${+d.slice(8)}<div class="ds">${on(d).slice(0,4).map(a=>`<i class="${clash(a)||asgWarn(a).length?'r':''}"></i>`).join('')}</div></div>`}
- const L=on(selDay).sort((a,c)=>ordV(V(a.vid),V(c.vid)));
- h+=`</div><div class="dph"><b>יום ${DN[new Date(selDay).getUTCDay()]}</b><span>${fdate(selDay)}</span><small>${L.length?L.length+' שיבוצים':''}</small></div>`+(L.map(a=>{const v=V(a.vid),f=asgWarn(a);
+  h+=d.slice(0,7)!=ym?'<div></div>':`<div class="c ${d==t?'td':''} ${d==selDay?'sl':''}" data-day="${d}">${+d.slice(8)}<div class="ds">${mt(d).slice(0,3).map(x=>`<i class="mt ${x.l==2?'r':''}"></i>`).join('')}${on(d).slice(0,3).map(a=>`<i class="${clash(a)||asgWarn(a).length?'r':''}"></i>`).join('')}</div></div>`}
+ const M=mt(selDay),L=on(selDay).sort((a,c)=>ordV(V(a.vid),V(c.vid)));
+ h+=`</div><div class="lg"><span><i class="mt"></i>טיפול / טסט</span><span><i></i>שיבוץ</span></div><div class="dph"><b>יום ${DN[new Date(selDay).getUTCDay()]}</b><span>${fdate(selDay)}</span><small>${[M.length?(M.length==1?'טיפול אחד':M.length+' טיפולים'):'',L.length?(L.length==1?'שיבוץ אחד':L.length+' שיבוצים'):''].filter(Boolean).join(' · ')}</small></div>`+M.map(x=>`<div class="as mrow l${x.l}" data-mv="${x.v.id}"><div><b><bdi>${esc(x.v.name)}</bdi></b>${x.v.plate?` <span class="pl">${esc(x.v.plate)}</span>`:''}</div><div class="mt">🔧 ${esc(x.name)}${x.l==2?' · באיחור':''}${x.proj?' · מועד משוער לפי התדירות':''}</div></div>`).join('')+(L.map(a=>{const v=V(a.vid),f=asgWarn(a);
   return`<div class="as" data-e="${a.id}"><div class="ar"><div><b><bdi>${esc(v.name)}</bdi></b>${v.plate?` <span class="pl">${esc(v.plate)}</span>`:''}<div>${esc(a.task)}${a.person?' · '+esc(a.person):''}${a.to>a.from?` <small>(${fdate(a.from)} – ${fdate(a.to)})</small>`:''}</div></div><button class="d" data-del="${a.id}">מחק</button></div>${clash(a)?'<div class="wn r">⚠ הרכב משובץ פעמיים באותם תאריכים</div>':''}${f.map(m=>`<div class="wn">⚠ ${esc(m)}</div>`).join('')}</div>`}).join('')||'<div class="em">אין שיבוצים ביום זה</div>');
  $('#cal').innerHTML=h}
 function asgForm(a={}){const e=a.id?a:null;
@@ -251,6 +264,7 @@ $('#nav').onclick=e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;
 $('#cal').onclick=e=>{const w=e.target.closest('[data-w]');if(w){mOff=w.dataset.w=='0'?0:mOff+Number(w.dataset.w);selDay='';return render()}
  const x=e.target.closest('[data-del]');if(x){if(confirm('למחוק את השיבוץ?')){db.asg=db.asg.filter(a=>a.id!=x.dataset.del);save()}return}
  const d=e.target.closest('[data-day]');if(d){selDay=d.dataset.day;return render()}
+ const mv=e.target.closest('[data-mv]');if(mv){view='fleet';tab='all';open.add(mv.dataset.mv);render();setTimeout(()=>document.querySelector(`.sw[data-id="${mv.dataset.mv}"]`)?.scrollIntoView({block:'center'}),0);return}
  const r=e.target.closest('[data-e]');if(r)asgForm(db.asg.find(a=>a.id==r.dataset.e))};
 const L=$('#list');
 L.addEventListener('touchstart',e=>{const h=e.target.closest('.vh');if(!h||e.touches.length>1){swp=null;return}const c=h.parentElement,t=e.touches[0];swp={c,w:c.parentElement,x:t.clientX,y:t.clientY,dx:0,on:0,no:0,id:c.parentElement.dataset.id}},{passive:true});
