@@ -25,6 +25,7 @@ button.d{background:transparent;color:var(--bad);border:1px solid var(--line)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 .sum{display:flex;gap:8px;margin-bottom:12px}
 .sum div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;font-size:13px;color:var(--mute)}
+.sm{cursor:pointer;-webkit-tap-highlight-color:transparent}.sm.on{border:2px solid var(--brand);background:var(--bg)}
 .sum b{display:block;font-size:26px;font-weight:800;color:var(--ink)}
 .tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px}
 .tb{background:var(--card);color:var(--ink);border:1px solid var(--line);white-space:nowrap;display:flex;align-items:center;gap:6px;padding:7px 13px}
@@ -128,7 +129,7 @@ const TABS=[['all','הכל'],['car','רכבים'],['fork','מלגזות'],['trl'
 let db;try{db=JSON.parse(localStorage.getItem('fleet'))}catch(e){}
 db=db||{v:[],warnKm:1000,warnDays:30};db.asg=db.asg||[];
 db.v.forEach(v=>{v.type=v.type||'car';v.services=v.services||[];v.mInt=v.mInt||defInt(v.type);if(v.aKm0==null)v.aKm0=v.km||0});
-let open=new Set(),tab='all',touched={},swp=null,swiped=0,view='fleet',mOff=0,selDay='';
+let open=new Set(),tab='all',flt='all',touched={},swp=null,swiped=0,view='fleet',mOff=0,selDay='';
 const save=()=>{try{localStorage.setItem('fleet',JSON.stringify(db))}catch(e){}render()};
 const uid=()=>Math.random().toString(36).slice(2,9);
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
@@ -161,7 +162,7 @@ const chipS=i=>i.k!=null&&(i.d==null||lvl(i.k,null)>lvl(null,i.d))?(i.k<0?`${fmt
 const kv=(k,x)=>x?`<div class="kv"><span>${k}</span><b>${x}</b></div>`:'';
 function card({v,it,w}){const T=TYPES[v.type],o=open.has(v.id);
  const pi=it.filter(i=>i.p!=null).sort((a,b)=>b.p-a.p)[0],ch=it.filter(i=>i.key=='m'||i.l>0).sort((a,b)=>(a.key!='m')-(b.key!='m'));
- let h=`<div class="v l${w} ${o?'op':''}"><div class="vh" data-t="${v.id}"><span class="ic">${T.ic}</span><div class="vm"><div class="nm"><h2><bdi>${esc(v.name)}</bdi></h2>${v.plate?`<span class="pl">${esc(v.plate)}</span>`:''}</div><div class="chips">${ch.map(i=>`<span class="ch l${i.l}">${i.note?'⚠ '+i.note:(i.key=='m'?'חודשי הבא':esc(i.name.replace('טיפול ','')))+': '+chipS(i)}</span>`).join('')||'<span class="ch l0">לא הוגדרו טיפולים</span>'}</div>${bar(pi)}</div><span class="chev">‹</span></div>${Object.keys(RS).some(k=>canRs(v,k))?`<div class="rs">${Object.keys(RS).filter(k=>canRs(v,k)).map(k=>`<button class="g" data-a="rs" data-k="${k}" data-v="${v.id}">📅 עדכן מועד ${RS[k].s}</button>`).join('')}</div>`:''}`;
+ let h=`<div class="v l${w} ${o?'op':''}"><div class="vh" data-t="${v.id}"><span class="ic">${T.ic}</span><div class="vm"><div class="nm"><h2><bdi>${esc(v.name)}</bdi></h2>${v.plate?`<span class="pl">${esc(v.plate)}</span>`:''}</div><div class="chips">${ch.map(i=>`<span class="ch l${i.l}">${i.note?'⚠ '+i.note:(i.key=='m'?'חודשי הבא':esc(i.name.replace('טיפול ','')))+': '+chipS(i)}</span>`).join('')||'<span class="ch l0">לא הוגדרו טיפולים</span>'}</div>${bar(pi)}</div><span class="chev">‹</span></div>`;
  if(o){h+=`<div class="vb"><div class="kvs">${kv('סוג',T.n)}${T.yr?kv('שנת ייצור',v.year||''):''}${T.km?kv('קילומטראז׳',fmt(v.km)+' ק״מ'):''}${kv('טיפול חודשי אחרון',v.mLast&&fdate(v.mLast))}${kv('טיפול חודשי הבא',v.mNext&&fdate(v.mNext))}${kv('טיפול שנתי אחרון',v.aLast&&fdate(v.aLast))}${kv('טיפול שנתי הבא',v.aNext&&fdate(v.aNext))}${kv('ק״מ לטיפול שנתי',v.aKm?fmt(v.aKm):'')}${kv('מועד טסט',v.test&&fdate(v.test))}</div>`;
   h+=it.map(i=>{const b=i.key=='m'?`<button data-a="dm" data-v="${v.id}">בוצע</button>`:i.key=='a'?`<button data-a="da" data-v="${v.id}">בוצע</button>`:i.key=='t'?`<button data-a="tk" data-v="${v.id}">בוצע טסט</button>`:`<button data-a="done" data-v="${v.id}" data-s="${i.s.id}">בוצע</button> <button class="d" data-a="ds" data-v="${v.id}" data-s="${i.s.id}">✕</button>`;
    return`<div class="row"><div><div class="t">${esc(i.name)}</div><div class="s l${i.l}">${i.note||`${chipT(i)}${i.due?` · ${fdate(i.due)}`:''}`}</div>${bar(i)}</div><div>${canRs(v,i.key)?`<button class="g" data-a="rs" data-k="${i.key}" data-v="${v.id}">שנה מועד</button> `:''}${b}</div></div>`}).join('');
@@ -170,11 +171,11 @@ function card({v,it,w}){const T=TYPES[v.type],o=open.has(v.id);
 function render(){
  navUi();if(view=='cal')return renderCal();
  const A=db.v.map(v=>{const it=items(v);return{v,it,w:Math.max(0,...it.map(i=>i.l))}});
- const by=t=>A.filter(x=>t=='all'||x.v.type==t);
- $('#sum').innerHTML=[['רכבים במעקב',A.length,''],['מתקרבים',A.filter(x=>x.w==1).length,'var(--warn)'],['באיחור',A.filter(x=>x.w==2).length,'var(--bad)']].map(([a,b,c])=>`<div><b ${c?`style="color:${c}"`:''}>${b}</b>${a}</div>`).join('');
+ const by=t=>A.filter(x=>(t=='all'||x.v.type==t)&&(flt=='all'||(flt=='warn'?x.w==1:x.w==2)));
+ $('#sum').innerHTML=[['all','רכבים במעקב',A.length,''],['warn','מתקרבים',A.filter(x=>x.w==1).length,'var(--warn)'],['late','באיחור',A.filter(x=>x.w==2).length,'var(--bad)']].map(([k,a,b,c])=>`<div class="sm ${flt==k?'on':''}" data-f="${k}" role="button" tabindex="0"><b ${c?`style="color:${c}"`:''}>${b}</b>${a}</div>`).join('');
  $('#tabs').innerHTML=TABS.map(([k,n])=>{const L=by(k);return`<button class="tb ${k==tab?'on':''}" data-tab="${k}">${n} <i>${L.length}</i>${L.some(x=>x.w==2)?'<span class="dot l2"></span>':L.some(x=>x.w==1)?'<span class="dot l1"></span>':''}</button>`}).join('');
  const L=by(tab).sort((a,b)=>Object.keys(TYPES).indexOf(a.v.type)-Object.keys(TYPES).indexOf(b.v.type)||a.v.name.localeCompare(b.v.name,'he'));
- $('#list').innerHTML=L.length?L.map(card).join(''):'<div class="empty">אין כאן רכבים עדיין.<br>לחץ על ״+ הוסף רכב חדש״ כדי להתחיל.</div>'}
+ $('#list').innerHTML=L.length?L.map(card).join(''):(flt!='all'?'<div class="empty">אין רכבים בסינון הזה.<br>לחץ על ״רכבים במעקב״ כדי להציג את כולם.</div>':'<div class="empty">אין כאן רכבים עדיין.<br>לחץ על ״+ הוסף רכב חדש״ כדי להתחיל.</div>')}
 function form(title,fields,ok,okLabel='שמור'){const f=$('#frm');f.oninput=f.onchange=null;
  f.innerHTML=`<h3 tabindex="-1" autofocus>${esc(title)}</h3>`+fields.map(x=>x.rad?`<div class="lb">${x.l}<div class="seg">${x.rad.map(([a,b])=>`<label><input type="radio" name="${x.k}" value="${a}" ${a==x.v?'checked':''}>${b}</label>`).join('')}</div></div>`:`<label>${x.l}${x.r?' *':''}${x.o?`<select name="${x.k}">${x.o.map(([a,b])=>`<option value="${a}" ${a==x.v?'selected':''}>${b}</option>`).join('')}</select>`:`<input name="${x.k}" type="${x.t||'text'}" value="${esc(x.v)}" ${x.r?'required':''} ${x.t=='number'?'inputmode="numeric" min="0"':''}>`}${x.h?`<small>${x.h}</small>`:''}</label>`).join('')+`<div class="bar"><button type="submit">${okLabel}</button><button type="button" class="g" id="cx">ביטול</button></div>`;
  $('#cx').onclick=()=>$('#dlg').close();
@@ -205,6 +206,7 @@ function vForm(d,v){const T=TYPES[d.type],cur=()=>Object.fromEntries(new FormDat
 function kmForm(v){form(`ק״מ נוכחי – ${v.name}`,[{k:'km',l:'קילומטראז׳',t:'number',v:v.km,r:1}],f=>{v.km=num(f.km);save()});}
 function dmForm(v){form('טיפול חודשי בוצע',[{k:'d',l:'תאריך הטיפול',t:'date',v:today(),r:1}],f=>{v.mLast=f.d;v.mNext=mNext(v.mInt,f.d);save()},'סמן כבוצע');}
 const V=id=>db.v.find(x=>x.id==id);
+$('#sum').onclick=e=>{const t=e.target.closest('[data-f]');if(!t)return;const k=t.dataset.f;flt=(k=='all'||flt==k)?'all':k;render()};
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;render()}};
 $('#list').onclick=e=>{if(Date.now()-swiped<350)return;
  const h=e.target.closest('[data-t]');
